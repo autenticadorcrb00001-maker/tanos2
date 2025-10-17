@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Início - Pedro (Mock)</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root{
+            /* Baseado no azul forte da imagem */
+            --primary-start: #1462d8;
+            --primary-end: #0b3e86;
+            --muted: rgba(255,255,255,0.65);
+            --dark-text: #333333;
+        }
+
+        body{
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            /* Garante que o fundo do viewport seja o gradiente azul */
+            background: linear-gradient(180deg, var(--primary-start) 0%, var(--primary-end) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            height: 100vh;
+        }
+
+        .phone{
+            width: 100%;
+            max-width: 400px;
+            height: 100vh; /* Tela Cheia */
+            background-color: var(--primary-start); /* O topo deve ser azul */
+            border-radius: 0;
+            box-shadow: none;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .screen{
+            padding: 0; /* Remove padding do container principal */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            color: white;
+            padding-bottom: 70px; /* Espaço para o footer fixo */
+        }
+        /* Estilos do Conteúdo Principal (que deve ser branco) */
+        .main-content {
+            background-color: white;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 24px 18px;
+            color: var(--dark-text);
+            flex-grow: 1; /* Permite que o conteúdo branco expanda */
+            margin-top: 15px; /* Pequeno espaçamento abaixo do saldo */
+        }
+
+        .header-blue {
+            padding: 18px 18px 0 18px;
+            color: white;
+            padding-bottom: 10px; /* Padding extra para a área azul */
+        }
+
+        .quick-action-btn {
+            background-color: white;
+            color: var(--dark-text);
+            border-radius: 12px;
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            font-weight: 600;
+            /* Ajuste para que o texto e o ícone fiquem centralizados verticalmente */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Estilo para os botões de serviço (Empréstimos, etc.) */
+        .service-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #eef4ff; /* Azul claro de fundo */
+            border-radius: 12px; /* Bordas arredondadas */
+            padding: 16px 8px;
+            height: 60px; /* Altura fixa para todos os botões */
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600; /* Negrito */
+            color: var(--dark-text);
+        }
+        /* Footer (barra de navegação fixa) */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-top: 1px solid #e5e7eb;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 8px 0;
+            z-index: 10;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #71717a; /* Cinza para ícones inativos */
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: var(--primary-start); /* Azul para ícone ativo */
+            font-weight: 600;
+        }
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+            margin-bottom: 2px;
+        }
+        /* Estilo para a imagem placeholder do banner */
+        .banner-image-placeholder {
+            /* Imagem placeholder para a idosa, usando uma cor similar ao rosto da foto */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="%23f7d2b2"/><path fill="%23a0522d" d="M30 40c-2.76 0-5 2.24-5 5v10c0 2.76 2.24 5 5 5h40c2.76 0 5-2.24 5-5V45c0-2.76-2.24-5-5-5H30z"/><path fill="%23fff" d="M35 50a5 5 0 0 1 10 0v5a5 5 0 0 1-10 0zm30 0a5 5 0 0 1 10 0v5a5 5 0 0 1-10 0z"/><path fill="%23696969" d="M50 35c-11.05 0-20 8.95-20 20h40c0-11.05-8.95-20-20-20z"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+<div class="phone">
+    <div class="screen">
+        <div class="header-blue">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Pedro&background=0b3e86&color=ffffff&size=48&font-size=0.5" alt="avatar" class="w-10 h-10 rounded-full border-2 border-white" />
+                    <div class="text-lg font-semibold">Olá, Pedro!</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.496-1.588.75.75 0 0 0-.256-1.478l-.683-.179c-1.173-.309-2.268-.54-3.568-.73M15 12V6.75A.75.75 0 0 0 14.25 6h-4.5A.75.75 0 0 0 9 6.75V12m.5-6.25v6.25M12 18v-6" />
+                </svg>
+            </div>
+
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div id="saldo-valor" class="text-2xl font-bold">R$ 5.220,00</div> 
+                    
+                    <svg id="saldo-toggle" onclick="toggleSaldo()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-white/80 cursor-pointer">
+                        <path id="eye-open" stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.575 3.01 9.963 7.183.072.274.072.569 0 .843-.072.274-3.424 4.81-9.963 4.81-4.64 0-8.577-3.01-9.963-7.183Z" />
+                        <path id="eye-open-center" stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        <path id="eye-closed" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M3.988 5.5A7.962 7.962 0 0 0 3 12c0 1.92.583 3.712 1.574 5.242M10.5 14.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />
+                        <path id="eye-closed-2" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M21 12c0-1.92-.583-3.712-1.574-5.242A7.962 7.962 0 0 0 12 5a7.962 7.962 0 0 0-4.074 1.074" />
+                    </svg>
+                </div>
+                <a href="extrato.html" class="text-sm font-semibold flex items-center gap-1 text-white/80">
+                    Ver extrato
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="grid grid-cols-3 gap-2 mb-6">
+                <a href="pix.html" class="quick-action-btn">
+                    <div class="flex flex-col items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
+                            <path fill="#1462d8" d="M4 6h6v6H4z"/>
+                            <path fill="#1462d8" d="M14 12h6v6h-6z"/>
+                        </svg>
+                        Pix
+                    </div>
+                </a>
+                <a href="#" class="quick-action-btn">
+                    <div class="flex flex-col items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 11h16M4 15h16M4 19h16"/>
+                        </svg>
+                        Pagar conta
+                    </div>
+                </a>
+                <a href="credito.html" class="quick-action-btn">
+                    <div class="flex flex-col items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-4.418 0-8 1.79-8 4v4h16v-4c0-2.21-3.582-4-8-4z"/>
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        Empréstimos
+                    </div>
+                </a>
+            </div>
+            
+            <div class="bg-[#1462d8] p-4 rounded-lg flex items-center justify-between text-white mb-6" style="background-image: linear-gradient(to right, #1462d8, #0b3e86); min-height: 100px;">
+                <div class="w-2/3">
+                    <div class="font-bold text-lg mb-1">Crédito Consignado:</div>
+                    <p class="text-xs">Dinheiro na conta em até 24h para resolver sua vida!</p>
+                    <button class="mt-2 bg-white text-[#1462d8] font-semibold text-sm px-3 py-1 rounded-full">Contrate agora!</button>
+                </div>
+                <div class="w-1/3 flex justify-end">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center overflow-hidden banner-image-placeholder">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-x-4 gap-y-6">
+                <a href="credito.html" class="service-icon">
+                    Empréstimos
+                </a>
+                <a href="credito.html" class="service-icon">
+                    Empréstimo FGTS
+                </a>
+                <a href="credito.html" class="service-icon">
+                    Empréstimo Consignado
+                </a>
+                <a href="credito.html" class="service-icon">
+                    Empréstimo Pessoal
+                </a>
+                <a href="recarga.html" class="service-icon">
+                    Trazer salário
+                </a>
+                <a href="#" class="service-icon">
+                    Seguro de vida
+                </a>
+            </div>
+            
+            <div class="mt-8 text-sm text-gray-400">
+                Outros produtos
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-nav">
+        <a href="#" class="nav-item active">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12l8.954-8.955c.441-.43 1.227-.43 1.668 0l8.955 8.955a1.5 1.5 0 0 1-1.06 2.565H3.313a1.5 1.5 0 0 1-1.06-2.565Z"/>
+                <path fill="#ffffff" stroke-linecap="round" stroke-linejoin="round" d="M12 17.25v2.25M12 17.25a3.75 3.75 0 0 0-3.75 3.75h7.5A3.75 3.75 0 0 0 12 17.25Z"/>
+            </svg>
+            Início
+        </a>
+        <a href="#" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h13.5M6 12a2.25 2.25 0 0 1 2.25-2.25h7.5A2.25 2.25 0 0 1 18 12v6a2.25 2.25 0 0 1-2.25 2.25H8.25A2.25 2.25 0 0 1 6 18v-6Z"/>
+            </svg>
+            Conta
+        </a>
+        <a href="#" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9.75h19.5m-13.5 3h6m-1.5 6a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-9a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v3.75m4.5-5.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 .75.75v9a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75V8.25Z"/>
+            </svg>
+            Cartões
+        </a>
+        <a href="#" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5h.01M19.5 10.5h.01M21 21v-2.25a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 18.75V21M16.5 3.75H7.5M16.5 3.75V8.25M7.5 3.75V8.25M7.5 8.25h9m2.25 0a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-.75.75H5.25a.75.75 0 0 1-.75-.75V9a.75.75 0 0 1 .75-.75h13.5Z"/>
+            </svg>
+            Comprar
+        </a>
+        <a href="#" class="nav-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c-1.28-4.576-6.49-7.5-7.5-7.5S4.78 7.424 3.5 12c1.28 4.576 6.49 7.5 7.5 7.5s6.22-2.924 7.5-7.5Z"/>
+            </svg>
+            Perfil
+        </a>
+    </div>
+
+</div>
+
+<script>
+    const SALDO_VISIVEL = "R$ 5.220,00";
+    const SALDO_OCULTO = "R$ *****";
+    let isVisible = true;
+
+    function toggleSaldo() {
+        const saldoElement = document.getElementById('saldo-valor');
+        const eyeOpen = document.getElementById('eye-open');
+        const eyeOpenCenter = document.getElementById('eye-open-center');
+        const eyeClosed = document.getElementById('eye-closed');
+        const eyeClosed2 = document.getElementById('eye-closed-2');
+        
+        isVisible = !isVisible;
+
+        if (isVisible) {
+            saldoElement.textContent = SALDO_VISIVEL;
+            
+            // Mostrar ícone de olho aberto
+            eyeOpen.classList.remove('hidden');
+            eyeOpenCenter.classList.remove('hidden');
+            eyeClosed.classList.add('hidden');
+            eyeClosed2.classList.add('hidden');
+        } else {
+            saldoElement.textContent = SALDO_OCULTO;
+            
+            // Mostrar ícone de olho fechado
+            eyeOpen.classList.add('hidden');
+            eyeOpenCenter.classList.add('hidden');
+            eyeClosed.classList.remove('hidden');
+            eyeClosed2.classList.remove('hidden');
+        }
+    }
+</script>
+</body>
+</html>
